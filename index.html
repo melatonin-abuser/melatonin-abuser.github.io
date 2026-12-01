@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+
+  1. Open this file in a code editor (VS Code is free) and save (Cmd+S) after each change.
+  2. Double-click the file to open it in your browser. Refresh (Cmd+R) to see your changes.
+  3. Change only the words between tags, like <h3>THESE WORDS</h3>.
+     Leave the parts inside < > alone.
+  4. To add something new, copy a whole block from <article class="entry"> down to </article>,
+     paste it where you want it, and change the words.
+  5. Grey text in your editor like this is a note. Browsers ignore it.
+
+  The look of the page (font, colors, spacing) lives in the <style> section below.
+  You don't need to touch it to change your content.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday and personal, quiet
+   IDEA a typeset personal record: one big name, then a ruler of everything done so far
+   PICTURE the year ruler: thin bars from 2022 to now, black if ongoing, grey if finished
+   COLOUR white ground, black ink, greys for dates, rules and finished bars
+   TYPE Hanken Grotesk throughout; size and weight do the work
+   LAYOUT laptop: name, ruler at full width, sections as heading | dates | details; phone: all stacked */
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#000000);
+  --ink:light-dark(#000000,#ffffff);
+  --mid:light-dark(#666666,#a3a3a3);
+  --rule:light-dark(#e3e3e3,#2b2b2b);
+  --done:light-dark(#b8b8b8,#555555);
+
+  /* Timeline settings. --now is today's date as a decimal year (Dec 2026 = 2026.92).
+     Bump it every so often so the "Now" line stays current. */
+  --start:2022;
+  --years:5;
+  --now:2026.92;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
+
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-bottom:1px solid var(--rule)}
+.home{font-weight:600;text-decoration:none;padding-block:12px}
+.links{display:flex;flex-wrap:wrap;gap:0 20px}
+.links a{color:var(--mid);text-decoration:none;padding-block:12px}
+.links a:hover{color:var(--ink)}
+
+h1{font-size:clamp(56px,11vw,128px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin:clamp(40px,8vw,88px) 0 20px}
+.intro{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:34em;margin:0;text-wrap:pretty}
+
+.ruler{margin:clamp(40px,6vw,64px) 0 clamp(40px,6vw,64px)}
+.axis,.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:0 24px;align-items:center}
+.years{position:relative;display:grid;grid-template-columns:repeat(var(--years),minmax(0,1fr));font-size:14px;color:var(--mid);padding:24px 0 2px;font-variant-numeric:tabular-nums}
+.years::after{content:"Now";position:absolute;top:0;left:calc((var(--now) - var(--start)) / var(--years) * 100%);transform:translateX(-100%);padding-right:6px;color:var(--ink);font-weight:600}
+.row{border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.label{font-size:14px;padding-block:6px}
+.track{position:relative;height:34px;background:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px calc(100% / var(--years)))}
+.track::after{content:"";position:absolute;top:0;bottom:0;width:1px;left:calc((var(--now) - var(--start)) / var(--years) * 100%);background:var(--ink)}
+.bar{position:absolute;top:13px;height:8px;min-width:5px;background:var(--done);left:calc((var(--from) - var(--start)) / var(--years) * 100%);width:calc((var(--to) - var(--from)) / var(--years) * 100%)}
+.bar.now{--to:var(--now);background:var(--ink)}
+.key{font-size:14px;color:var(--mid);margin:12px 0 0}
+
+.sec{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 24px;padding-block:clamp(32px,5vw,52px) 8px;border-top:1px solid var(--ink)}
+h2{font-size:21px;line-height:1.3;font-weight:600;margin:0}
+.entry{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 24px;padding-bottom:32px}
+.when{font-size:14px;color:var(--mid);margin:4px 0 0;font-variant-numeric:tabular-nums}
+h3{font-size:17px;line-height:1.45;font-weight:600;margin:0}
+.org{margin:0;color:var(--mid)}
+.entry p:not(.when):not(.org){margin:8px 0 0;max-width:38em}
+ul{margin:8px 0 0;padding-left:1.1em;max-width:38em}
+li{margin:4px 0}
+li::marker{color:var(--mid)}
+
+footer{font-size:14px;color:var(--mid);padding-block:24px 48px;border-top:1px solid var(--rule)}
+
+@media(max-width:900px){
+  .sec{grid-template-columns:minmax(0,1fr)}
+  h2{margin-bottom:12px}
+}
+@media(max-width:600px){
+  .axis,.row{grid-template-columns:minmax(0,1fr)}
+  .axis>span:first-child{display:none}
+  .label{padding-block:8px 0}
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .when{margin:0 0 2px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<!-- ================= TOP MENU ================= -->
+<nav class="top">
+  <a class="home" href="#">Daniel Li</a>
+  <div class="links">
+    <a href="#experience">Experience</a>
+    <a href="#debate">Debate</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ================= NAME AND INTRO ================= -->
+<header>
+  <h1>Daniel Li</h1>
+  <p class="intro">First-year at the University of Virginia studying economics and philosophy. I'm still figuring out what I want to do, so this page keeps everything I've done so far in one place.</p>
+</header>
+
+<!-- ================= TIMELINE =================
+     Each row is one bar. --from is when it started, as a decimal year:
+     year + (month - 1) / 12.  Examples: Jan 2026 = 2026.0, Jun 2026 = 2026.42, Sep 2026 = 2026.67
+     Finished:        <i class="bar" style="--from:2023.0;--to:2026.58"></i>   (grey)
+     Still doing it:  <i class="bar now" style="--from:2026.42"></i>          (black, runs to "Now")
+     Want to delete the whole timeline? Remove everything from here down to END TIMELINE. -->
+<section class="ruler" aria-label="Timeline, 2022 to now">
+  <div class="axis">
+    <span></span>
+    <div class="years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+  </div>
+
+  <div class="row">
+    <span class="label">High school</span>
+    <div class="track"><i class="bar" style="--from:2022.67;--to:2026.46"></i></div>
+  </div>
+  <div class="row">
+    <span class="label">QUILTMAGICLAND</span>
+    <div class="track"><i class="bar" style="--from:2023.0;--to:2026.58"></i></div>
+  </div>
+  <div class="row">
+    <span class="label">Debate tournaments</span>
+    <div class="track">
+      <i class="bar" style="--from:2025.67;--to:2025.75"></i>
+      <i class="bar" style="--from:2026.67;--to:2026.83"></i>
+    </div>
+  </div>
+  <div class="row">
+    <span class="label">Bert for Senate</span>
+    <div class="track"><i class="bar" style="--from:2026.33;--to:2026.92"></i></div>
+  </div>
+  <div class="row">
+    <span class="label">shadowmelontcg</span>
+    <div class="track"><i class="bar now" style="--from:2026.42"></i></div>
+  </div>
+  <div class="row">
+    <span class="label">Debate coaching</span>
+    <div class="track"><i class="bar now" style="--from:2026.58"></i></div>
+  </div>
+  <div class="row">
+    <span class="label">UVA</span>
+    <div class="track"><i class="bar now" style="--from:2026.58"></i></div>
+  </div>
+
+  <p class="key">Black bars are things I'm still doing. Grey bars are finished.</p>
+</section>
+<!-- ================= END TIMELINE ================= -->
+
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec" id="experience">
+  <h2>Experience</h2>
+  <div>
+
+    <article class="entry">
+      <p class="when">Aug 2026 – now</p>
+      <div>
+        <h3>Public Forum Debate Coach</h3>
+        <p class="org">Charlottesville Debate League</p>
+        <ul>
+          <li>Coach public forum debaters from Waynesboro High School and Riverbend High School.</li>
+          <li>Prepare slideshows, cases, blockfiles, lectures and other teaching materials for students and other schools.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="when">Jun 2026 – now</p>
+      <div>
+        <h3>Co-founder and Vendor</h3>
+        <p class="org">shadowmelontcg</p>
+        <ul>
+          <li>Co-founded a trading card business and grew inventory value from $8K to $100K+ in three months.</li>
+          <li>Made 1,000+ trades and sales across 20+ conventions, handling pricing, inventory buying and customer negotiations.</li>
+          <li>Track market and demand trends to decide what to buy and how much inventory to hold.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="when">May – Nov 2026</p>
+      <div>
+        <h3>Consulting Intern</h3>
+        <p class="org">Bert for Senate 2026</p>
+        <ul>
+          <li>Worked on a five-person team of consultants and interns building the campaign's social media and communications strategy, contributing to 15K+ new followers and 4.5M+ impressions across platforms.</li>
+          <li>Helped coordinate campaign events and fundraisers that raised $10K+.</li>
+          <li>Gave speech and debate consultation to Bert Mizusawa: drafted and edited speeches and prepared responses to expected questions and policy topics for debates and interviews.</li>
+          <li>Supported the campaign through its win in the Virginia Republican primary.</li>
+          <li>Received a letter of recommendation from the candidate.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="when">Jan 2023 – Jul 2026</p>
+      <div>
+        <h3>Founder and Former Owner</h3>
+        <p class="org">QUILTMAGICLAND</p>
+        <ul>
+          <li>Founded and scaled an e-commerce textile business to $2M+ in revenue, 90K+ orders and 1M+ views.</li>
+          <li>Managed distributor relationships, inventory, customer service and growth strategy.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ================= DEBATE ================= -->
+<section class="sec" id="debate">
+  <h2>Debate</h2>
+  <div>
+
+    <article class="entry">
+      <p class="when">Sep – Oct 2026</p>
+      <div>
+        <h3>American Parliamentary Debate</h3>
+        <p class="org">College, novice season</p>
+        <ul>
+          <li>Lebron’s Helicopter, Temple University: Novice Champion and 1st Speaker</li>
+          <li>Dance Johns, Johns Hopkins University: Novice Champion and 2nd Speaker</li>
+          <li>Brand New Debate, American University: Novice Semifinalist</li>
+          <li>GW Fall ProAms, George Washington University: China Novice 4th Speaker and Varsity Octofinalist</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="when">Sep 2025</p>
+      <div>
+        <h3>Tournament of Champions Qualifier</h3>
+        <p class="org">High school Public Forum</p>
+        <ul>
+          <li>Qualified for the TOC, which about 200 teams attend each year, by earning bids at qualifying tournaments.</li>
+          <li>Ranked 13th in the nation (top 0.1%).</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="when">Sep 2025</p>
+      <div>
+        <h3>Yale Invitational: Quarterfinalist and Gold Bid</h3>
+        <p class="org">High school Varsity Public Forum</p>
+        <ul>
+          <li>Reached the final 8 of 160+ teams and earned a gold bid to the TOC, beating several TOC-qualified teams along the way.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ================= EDUCATION ================= -->
+<section class="sec" id="education">
+  <h2>Education</h2>
+  <div>
+
+    <article class="entry">
+      <p class="when">Class of 2030</p>
+      <div>
+        <h3>University of Virginia</h3>
+        <p class="org">College of Arts &amp; Sciences, Charlottesville, VA</p>
+        <p>Planning to study economics and philosophy.</p>
+        <p>Coursework so far: Foundations of Commerce, Intro to Data Science with R, Forms of Reasoning</p>
+      </div>
+    </article>
+
+    <article class="entry">
+      <p class="when">Class of 2026</p>
+      <div>
+        <h3>Riverside High School and Academies of Loudoun</h3>
+        <p class="org">Leesburg, VA</p>
+        <p>High school diploma, plus an Advanced High School Diploma from the Academies of Science.</p>
+        <ul>
+          <li>GPA 4.66 weighted, 3.99 unweighted; ranked 22 of 430</li>
+          <li>SAT 1550 (750 reading and writing, 800 math)</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ================= SKILLS AND INTERESTS ================= -->
+<section class="sec" id="skills">
+  <h2>Skills and interests</h2>
+  <div>
+
+    <article class="entry">
+      <p class="when">Languages</p>
+      <div><p>English (fluent), Mandarin Chinese (basic conversational)</p></div>
+    </article>
+
+    <article class="entry">
+      <p class="when">Skills</p>
+      <div><p>Manuscript writing and drafting, public speaking, Microsoft 365 (PowerPoint, Excel, Word), prompt engineering</p></div>
+    </article>
+
+    <article class="entry">
+      <p class="when">Interests</p>
+      <div><p>Poker (Texas Hold’em), racket sports, Valorant, side hustles</p></div>
+    </article>
+
+  </div>
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+<section class="sec" id="contact">
+  <h2>Contact</h2>
+  <div>
+
+    <article class="entry">
+      <p class="when">Email</p>
+      <div><p><a href="mailto:djc6bf@virginia.edu">djc6bf@virginia.edu</a></p></div>
+    </article>
+
+    <!-- To add LinkedIn: delete this line and the one at the bottom of this block, then paste your profile link where it says PASTE-LINK-HERE.
+    <article class="entry">
+      <p class="when">LinkedIn</p>
+      <div><p><a href="PASTE-LINK-HERE">My LinkedIn profile</a></p></div>
+    </article>
+    delete this line too -->
+
+  </div>
+</section>
+
+<footer>Last updated December 2026</footer>
+
+</div>
+</body>
+</html>
