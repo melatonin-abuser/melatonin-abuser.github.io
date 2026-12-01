@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<!--
+  HOW TO EDIT THIS PAGE
+
+  1. Open this file in a code editor (VS Code is free) and save (Cmd+S) after each change.
+  2. Double-click the file to open it in your browser. Refresh (Cmd+R) to see your changes.
+  3. Change only the words between tags, like <h1>THESE WORDS</h1>.
+     Leave the parts inside < > alone.
+  4. Grey text in your editor like this is a note. Browsers ignore it.
+  5. Everything shows up lowercase on the page no matter how you type it.
+     (To allow capitals again, delete the "text-transform" line in the <style> section.)
+
+  WRITING SPOTS
+  - Grey text with a dashed line beside it on the page marks a spot for you to write.
+    In this file those are lines with class="todo". Replace the words, then delete
+    class="todo" from that line so it turns into normal black text.
+
+  PICTURES
+  - Make a folder called images right next to this file (same place as index.html).
+  - Each empty picture box on the page says which file name it's waiting for,
+    for example images/tennis.jpg. Save your photo into the images folder with
+    exactly that name and it shows up on its own. No code changes needed.
+  - Use .jpg files. iPhone photos are often .heic: open one in Preview and
+    use File > Export, Format: JPEG.
+  - When you upload to GitHub, upload the images folder too.
+
+  HOW THE TABS WORK
+  - Every tab is one block that starts with <section class="page" id="...">.
+    They're all further down, each with a big note above it saying which tab it is.
+  - The menu at the top (TOP MENU) links to them with href="#the-id".
+  - To add a new subtab, for example under Projects:
+      a) Copy a whole <section class="page"> ... </section> block and paste it below.
+      b) Give it a new id (lowercase, no spaces, e.g. id="chess-bot") and
+         set data-group to the tab it belongs to (e.g. data-group="projects").
+      c) In TOP MENU, add a link inside that tab's menu: <a href="#chess-bot">Chess bot</a>
+  - To add an item inside a page, copy a block from <article class="entry"> to </article>.
+
+  The look of the page (font, colors, spacing) lives in the <style> section.
+  The <script> at the very bottom switches tabs and handles empty picture boxes.
+  You don't need to touch either one.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>daniel li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday and personal, quiet, all lowercase
+   IDEA a typeset personal record, one tab per part of life
+   PICTURE the type itself, plus the person's own photos beside the writing
+   COLOUR white ground, black ink, greys for dates, labels, rules and empty spots
+   TYPE Hanken Grotesk throughout; size and weight do the work
+   LAYOUT laptop: tab bar with dropdowns, pages split into halves with text beside photos; phone: all stacked */
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#000000);
+  --ink:light-dark(#000000,#ffffff);
+  --mid:light-dark(#666666,#a3a3a3);
+  --rule:light-dark(#e3e3e3,#2b2b2b);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;
+  text-transform:lowercase; /* makes every letter lowercase. delete this line to allow capitals again */
+}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
+
+/* Top menu */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.home{font-weight:600;text-decoration:none;padding-block:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 24px;list-style:none;margin:0;padding:0}
+.tabs>li>a,summary{display:block;color:var(--mid);text-decoration:none;padding-block:12px;cursor:pointer}
+.tabs>li>a:hover,summary:hover{color:var(--ink)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.tabs .on{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+details{position:relative}
+.menu{position:absolute;top:100%;left:-16px;min-width:13em;background:var(--bg);border:1px solid var(--ink);padding:6px 0}
+.menu.end{left:auto;right:-16px}
+.menu a{display:block;padding:10px 16px;text-decoration:none;color:var(--mid)}
+.menu a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.menu a[aria-current]{color:var(--ink);font-weight:600}
+
+/* Pages */
+.page{padding-bottom:clamp(32px,5vw,56px)}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:clamp(40px,7vw,80px) 0 16px;text-wrap:balance;overflow-wrap:anywhere}
+.name{font-size:clamp(56px,11vw,128px);line-height:.95;letter-spacing:-.045em;margin-bottom:24px}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:34em;margin:0 0 12px;text-wrap:pretty}
+.page p{max-width:38em}
+h2,.sub{font-size:21px;line-height:1.3;font-weight:600;margin:clamp(32px,5vw,48px) 0 20px;padding-top:20px;border-top:1px solid var(--ink)}
+h3,h4{font-size:17px;line-height:1.45;font-weight:600;margin:0}
+
+/* Halves (high school, debate) */
+.half{margin-top:clamp(48px,8vw,88px)}
+.half-title{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0 0 6px;padding-top:24px;border-top:3px solid var(--ink)}
+.half-title+.org{margin-bottom:8px}
+
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:20px 24px;max-width:760px;margin:28px 0 8px;padding-block:20px;border-block:1px solid var(--rule)}
+.figs b{display:block;font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.03em;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs span{display:block;font-size:14px;color:var(--mid);margin-top:4px}
+
+.entry{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 24px;padding-bottom:28px;max-width:760px}
+.when{font-size:14px;color:var(--mid);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.org{margin:0;color:var(--mid)}
+.entry p:not(.when):not(.org){margin:6px 0 0}
+ul{margin:8px 0 0;padding-left:1.1em;max-width:38em}
+li{margin:4px 0}
+li::marker{color:var(--mid)}
+
+/* Spots for you to write */
+.todo{color:var(--mid);border-left:2px dashed var(--mid);padding-left:12px}
+
+/* Text beside a picture */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 40px;align-items:start;max-width:960px;margin-top:20px}
+.split>*:first-child>:first-child{margin-top:0}
+.block+.block{margin-top:24px}
+.block p{margin:6px 0 0}
+
+/* Pictures */
+.pic{margin:0}
+.pic img{display:block;width:100%;height:auto}
+.pic.empty img{display:none}
+.pic.empty::before{content:attr(data-label);display:grid;place-items:center;aspect-ratio:4/3;padding:16px;text-align:center;font-size:14px;color:var(--mid);border:1px dashed var(--mid);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.pic figcaption{font-size:14px;color:var(--mid);margin-top:8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:16px;max-width:960px}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:14px;color:var(--mid);padding-block:24px 48px;border-top:1px solid var(--rule)}
+
+@media(max-width:720px){
+  .split{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .top{display:block}
+  .home{display:inline-block;padding-bottom:0}
+  .tabs{position:relative;gap:0 18px}
+  .tabs>li>a,summary{padding-block:10px}
+  details{position:static}
+  .menu,.menu.end{left:0;right:0;min-width:0}
+  .entry{grid-template-columns:minmax(0,1fr)}
+  .when{margin:0 0 2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= TOP MENU ================= -->
+<nav class="top" aria-label="Main">
+  <a class="home" href="#home">Daniel Li</a>
+  <ul class="tabs">
+    <li><a href="#home" data-tab="home">Home</a></li>
+    <li>
+      <details>
+        <summary data-tab="education">Education</summary>
+        <div class="menu">
+          <a href="#uva">UVA</a>
+          <a href="#high-school">High school</a>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary data-tab="activities">Activities</summary>
+        <div class="menu">
+          <a href="#debate">Debate</a>
+          <a href="#internships">Internships</a>
+          <a href="#quiltmagicland">QUILTMAGICLAND</a>
+          <a href="#shadowmelontcg">shadowmelontcg</a>
+        </div>
+      </details>
+    </li>
+    <li>
+      <details>
+        <summary data-tab="projects">Projects</summary>
+        <div class="menu end">
+          <a href="#roblox">Roblox</a>
+        </div>
+      </details>
+    </li>
+    <li><a href="#unemployed" data-tab="unemployed">Unemployed</a></li>
+  </ul>
+</nav>
+
+
+<!-- ================= HOME TAB ================= -->
+<section class="page" id="home">
+  <h1 class="name">daniel li</h1>
+  <p class="lede">first year at uva looking to study econ and phil. still tryna figure out what i want to do</p>
+  <p>consider this my page to larp and keep track of said larp</p>
+</section>
+
+
+<!-- ================= EDUCATION > UVA ================= -->
+<section class="page" id="uva" data-group="education">
+  <h1>university of virginia</h1>
+  <p class="lede">college of arts &amp; sciences, co 30 </p>
+  <p>Studying economics and philosophy.</p>
+
+  <h2>spare time</h2>
+  <ul>
+    <li>UVAPDS novice (<a href="#debate">see debate</a>)</li>
+    <li>coaching high school debaters with CDL</li>
+  </ul>
+</section>
+
+
+<!-- ================= EDUCATION > HIGH SCHOOL =================
+     Two halves: RIVERSIDE first, then ACADEMIES OF SCIENCE. -->
+<section class="page" id="high-school" data-group="education">
+  <h1>high school</h1>
+  <p class="lede">class of 2026, leesburg, va. riverside high school and the academies of science at the academies of loudoun.</p>
+
+  <div class="figs">
+    <div><b>4.66</b><span>weighted gpa (3.99 unweighted)</span></div>
+    <div><b>22 / 430</b><span>class rank</span></div>
+    <div><b>1550</b><span>sat (750 reading and writing, 800 math)</span></div>
+  </div>
+
+  <!-- ---------- TOP HALF: RIVERSIDE ---------- -->
+  <div class="half">
+    <h2 class="half-title">riverside high school</h2>
+    <p class="org">high school diploma, 2026</p>
+    <p class="todo">write a line or two here about riverside being your home/base school.</p>
+
+    <h3 class="sub">tennis team</h3>
+    <div class="split">
+      <div>
+        <div class="block">
+          <h4>my role</h4>
+          <p class="todo">write about your role on the tennis team here.</p>
+        </div>
+        <div class="block">
+          <h4>the team</h4>
+          <p class="todo">second tennis section: seasons, results, teammates, favorite moments, anything else. rename the heading above to whatever fits.</p>
+        </div>
+      </div>
+      <!-- PICTURE: save a photo as images/tennis.jpg and it shows up here -->
+      <figure class="pic" data-label="tennis picture: save it as images/tennis.jpg">
+        <img src="images/tennis.jpg" alt="me on the riverside tennis team">
+      </figure>
+    </div>
+  </div>
+
+  <!-- ---------- BOTTOM HALF: ACADEMIES OF SCIENCE ---------- -->
+  <div class="half">
+    <h2 class="half-title">academies of science</h2>
+    <p class="org">academies of loudoun, advanced high school diploma, 2026</p>
+
+    <h3 class="sub">my take</h3>
+    <p class="todo">room for your honest thoughts on aos and why you didn't love it.</p>
+
+    <h3 class="sub">projects</h3>
+    <article class="entry">
+      <p class="when">year</p>
+      <div>
+        <h4>project name</h4>
+        <p class="todo">what the project was and what you did.</p>
+      </div>
+    </article>
+    <article class="entry">
+      <p class="when">year</p>
+      <div>
+        <h4>project name</h4>
+        <p class="todo">what the project was and what you did.</p>
+      </div>
+    </article>
+
+    <h3 class="sub">pictures</h3>
+    <div class="gallery">
+      <!-- PICTURES: save photos as images/aos-1.jpg and images/aos-2.jpg.
+           Want a third? Copy one <figure> block and change the 2 to a 3. -->
+      <figure class="pic" data-label="aos picture: save it as images/aos-1.jpg">
+        <img src="images/aos-1.jpg" alt="academies of science picture 1">
+      </figure>
+      <figure class="pic" data-label="aos picture: save it as images/aos-2.jpg">
+        <img src="images/aos-2.jpg" alt="academies of science picture 2">
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= ACTIVITIES > DEBATE =================
+     Two halves: HIGH SCHOOL PUBLIC FORUM first, then APDA. -->
+<section class="page" id="debate" data-group="activities">
+  <h1>Debate</h1>
+  <p class="lede">Public Forum in high school, American Parliamentary Debate at UVA, and coaching high schoolers on the side.</p>
+
+  <!-- ---------- TOP HALF: HIGH SCHOOL PUBLIC FORUM ---------- -->
+  <div class="half">
+    <h2 class="half-title">high school: public forum</h2>
+    <div class="split">
+      <div>
+        <p class="todo">ramble about high school pf here: how you got into it, partners, coaches, favorite rounds, what it taught you, anything.</p>
+      </div>
+      <!-- PICTURE: save a photo as images/pf.jpg and it shows up here -->
+      <figure class="pic" data-label="pf picture: save it as images/pf.jpg">
+        <img src="images/pf.jpg" alt="me at a public forum tournament">
+      </figure>
+    </div>
+
+    <h3 class="sub">results</h3>
+    <article class="entry">
+      <p class="when">Sep 2025</p>
+      <div>
+        <h4>Tournament of Champions Qualifier</h4>
+        <ul>
+          <li>Qualified for the TOC, which about 200 teams attend each year, by earning bids at qualifying tournaments.</li>
+          <li>Ranked 13th in the nation (top 0.1%).</li>
+        </ul>
+      </div>
+    </article>
+    <article class="entry">
+      <p class="when">Sep 2025</p>
+      <div>
+        <h4>Yale Invitational: Quarterfinalist and Gold Bid</h4>
+        <ul>
+          <li>Reached the final 8 of 160+ teams in Varsity Public Forum and earned a gold bid to the TOC, beating several TOC-qualified teams along the way.</li>
+        </ul>
+      </div>
+    </article>
+
+    <h3 class="sub">coaching pf now</h3>
+    <article class="entry">
+      <p class="when">Aug 2026 – now</p>
+      <div>
+        <h4>Public Forum Debate Coach</h4>
+        <p class="org">Charlottesville Debate League</p>
+        <ul>
+          <li>Coach public forum debaters from Waynesboro High School and Riverbend High School.</li>
+          <li>Prepare slideshows, cases, blockfiles, lectures and other teaching materials for students and other schools.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <!-- ---------- BOTTOM HALF: APDA ---------- -->
+  <div class="half">
+    <h2 class="half-title">college: apda</h2>
+    <p class="org">american parliamentary debate at uva</p>
+    <p class="todo">ramble about apda here: what it's like compared to pf, your partners, favorite tournaments, anything.</p>
+
+    <h3 class="sub">novice season results</h3>
+    <article class="entry">
+      <p class="when">Sep – Oct 2026</p>
+      <div>
+        <ul>
+          <li>Lebron’s Helicopter, Temple University: Novice Champion and 1st Speaker</li>
+          <li>Dance Johns, Johns Hopkins University: Novice Champion and 2nd Speaker</li>
+          <li>Brand New Debate, American University: Novice Semifinalist</li>
+          <li>GW Fall ProAms, George Washington University: China Novice 4th Speaker and Varsity Octofinalist</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ================= ACTIVITIES > INTERNSHIPS =================
+     To add another internship, copy from <h2> down to the end of its </div> after the picture. -->
+<section class="page" id="internships" data-group="activities">
+  <h1>Internships</h1>
+
+  <h2>Bert for Senate 2026</h2>
+  <h3>Consulting Intern</h3>
+  <p class="org">May – Nov 2026</p>
+  <div class="figs">
+    <div><b>15K+</b><span>new followers</span></div>
+    <div><b>4.5M+</b><span>impressions across platforms</span></div>
+    <div><b>$10K+</b><span>raised at events and fundraisers</span></div>
+  </div>
+  <div class="split">
+    <ul>
+      <li>Worked on a five-person team of consultants and interns building the campaign's social media and communications strategy.</li>
+      <li>Helped coordinate campaign events and fundraisers.</li>
+      <li>Gave speech and debate consultation to Bert Mizusawa: drafted and edited speeches and prepared responses to expected questions and policy topics for debates and interviews.</li>
+      <li>Supported the campaign through its win in the Virginia Republican primary.</li>
+      <li>Received a letter of recommendation from the candidate.</li>
+    </ul>
+    <!-- PICTURE: save a photo as images/internship.jpg and it shows up here -->
+    <figure class="pic" data-label="internship picture: save it as images/internship.jpg">
+      <img src="images/internship.jpg" alt="me on the bert for senate campaign">
+    </figure>
+  </div>
+</section>
+
+
+<!-- ================= ACTIVITIES > QUILTMAGICLAND ================= -->
+<section class="page" id="quiltmagicland" data-group="activities">
+  <h1>QUILTMAGICLAND</h1>
+  <p class="lede">Founder and former owner, January 2023 to July 2026. An e-commerce textile business I started during my freshman year of high school.</p>
+
+  <div class="figs">
+    <div><b>$2M+</b><span>revenue</span></div>
+    <div><b>90K+</b><span>orders</span></div>
+    <div><b>1M+</b><span>views</span></div>
+  </div>
+
+  <div class="split">
+    <ul>
+      <li>Founded the business and scaled it from nothing.</li>
+      <li>Managed distributor relationships, inventory, customer service and growth strategy.</li>
+    </ul>
+    <!-- PICTURE: save a photo as images/quiltmagicland.jpg and it shows up here -->
+    <figure class="pic" data-label="quiltmagicland picture: save it as images/quiltmagicland.jpg">
+      <img src="images/quiltmagicland.jpg" alt="quiltmagicland">
+    </figure>
+  </div>
+</section>
+
+
+<!-- ================= ACTIVITIES > SHADOWMELONTCG ================= -->
+<section class="page" id="shadowmelontcg" data-group="activities">
+  <h1>shadowmelontcg</h1>
+  <p class="lede">Co-founder and vendor, June 2026 to now. A trading card business I started the summer after high school.</p>
+
+  <div class="figs">
+    <div><b>$100K+</b><span>inventory value after 3 months, up from $8K</span></div>
+    <div><b>1,000+</b><span>trades and sales</span></div>
+    <div><b>20+</b><span>conventions</span></div>
+  </div>
+
+  <ul>
+    <li>Handle pricing, inventory buying and customer negotiations at conventions.</li>
+    <li>Track market and demand trends to decide what to buy and how much inventory to hold.</li>
+  </ul>
+</section>
+
+
+<!-- ================= PROJECTS > ROBLOX ================= -->
+<section class="page" id="roblox" data-group="projects">
+  <h1>Roblox</h1>
+  <p class="lede">Write-up coming soon.</p>
+</section>
+
+
+<!-- ================= UNEMPLOYED TAB ================= -->
+<section class="page" id="unemployed">
+  <h1>Unemployed</h1>
+
+  <h2>gaming and valorant</h2>
+  <p class="todo">write about gaming and valorant here.</p>
+
+  <h2>poker</h2>
+  <p class="todo">write about poker here.</p>
+</section>
+
+
+<footer>
+  <a href="mailto:djc6bf@virginia.edu">djc6bf@virginia.edu</a>
+  <span>Last updated December 2026</span>
+</footer>
+
+</div>
+
+<!-- This script switches tabs and shows empty picture boxes. You don't need to edit it. -->
+<script>
+{
+  const pages = [...document.querySelectorAll('.page')];
+  const menus = [...document.querySelectorAll('.top details')];
+
+  const show = () => {
+    const page = pages.find(p => p.id === location.hash.slice(1)) || pages[0];
+    for (const p of pages) p.hidden = p !== page;
+    const group = page.dataset.group || page.id;
+    for (const t of document.querySelectorAll('[data-tab]')) t.classList.toggle('on', t.dataset.tab === group);
+    for (const a of document.querySelectorAll('.menu a')) {
+      if (a.getAttribute('href') === '#' + page.id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    for (const d of menus) d.open = false;
+    document.title = (page === pages[0] ? 'daniel li' : page.querySelector('h1').textContent + ' – daniel li').toLowerCase();
+    window.scrollTo(0, 0);
+  };
+
+  // Show a dashed "picture goes here" box until the photo file exists.
+  for (const img of document.querySelectorAll('.pic img')) {
+    const fig = img.closest('.pic');
+    const missing = () => fig.classList.add('empty');
+    if (img.complete && img.naturalWidth === 0) missing();
+    else img.addEventListener('error', missing);
+  }
+
+  for (const d of menus) {
+    d.addEventListener('toggle', () => { if (d.open) for (const o of menus) if (o !== d) o.open = false; });
+  }
+  for (const a of document.querySelectorAll('.menu a')) {
+    a.addEventListener('click', () => { for (const d of menus) d.open = false; });
+  }
+  document.addEventListener('click', e => { for (const d of menus) if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const d of menus) d.open = false; });
+
+  addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>
