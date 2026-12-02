@@ -23,6 +23,10 @@
   - Use .jpg files. iPhone photos are often .heic: open one in Preview and
     use File > Export, Format: JPEG.
   - When you upload to GitHub, upload the images folder too.
+  - The words under a picture go in its <figcaption> ... </figcaption> line.
+  - SLIDESHOWS (shadowmelontcg and poker) are <figure class="slides"> blocks with
+    several <img> lines inside. To add a picture, copy one <img> line, point it at
+    the new file and change the alt text. The arrows and the "1 / 5" count update on their own.
 
   HOW THE TABS WORK
   - Every tab is one block that starts with <section class="page" id="...">.
@@ -132,6 +136,19 @@ li::marker{color:var(--mid)}
 .pic.empty::before{content:attr(data-label);display:grid;place-items:center;aspect-ratio:4/3;padding:16px;text-align:center;font-size:14px;color:var(--mid);border:1px dashed var(--mid);background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .pic figcaption{font-size:14px;color:var(--mid);margin-top:8px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:16px;max-width:960px}
+.caption{font-size:14px;color:var(--mid);margin:8px 0 0}
+
+/* Slideshows: click the arrows (or swipe on a phone) to flip through pictures */
+.slides{margin:0}
+.slides .frame{aspect-ratio:4/5;background:color-mix(in srgb,var(--ink) 4%,transparent);touch-action:pan-y}
+.slides img{display:block;width:100%;height:100%;object-fit:contain}
+.slides img[hidden]{display:none}
+.controls{display:flex;align-items:center;gap:12px;margin-top:8px;font-size:14px;color:var(--mid)}
+.controls button{font:inherit;font-size:17px;line-height:1;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:0;width:40px;height:40px;cursor:pointer}
+.controls button:hover{background:var(--ink);color:var(--bg)}
+.controls button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.count{font-variant-numeric:tabular-nums}
+.slides figcaption{font-size:14px;color:var(--mid);margin-top:8px}
 
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:14px;color:var(--mid);padding-block:24px 48px;border-top:1px solid var(--rule)}
 
@@ -194,8 +211,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
 <!-- ================= HOME TAB ================= -->
 <section class="page" id="home">
   <h1 class="name">daniel li</h1>
-  <p class="lede">first year at uva looking to study econ and phil. still tryna figure out what i want to do</p>
-  <p>consider this my page to larp and keep track of said larp</p>
+  <div class="split">
+    <div>
+      <p class="lede">first year at uva looking to study econ and phil. still tryna figure out what i want to do</p>
+      <p>consider this my page to larp and keep track of said larp</p>
+    </div>
+    <figure class="pic" data-label="home picture: save it as images/home.jpg">
+      <img src="images/home.jpg" alt="selfie in the back seat of a car with police lights flashing through the rear window">
+      <figcaption>im not the greatest driver...</figcaption>
+    </figure>
+  </div>
 </section>
 
 
@@ -239,7 +264,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
       </div>
       <!-- PICTURE: save a photo as images/tennis.jpg and it shows up here -->
       <figure class="pic" data-label="tennis picture: save it as images/tennis.jpg">
-        <img src="images/tennis.jpg" alt="me on the riverside tennis team">
+        <img src="images/tennis.jpg" alt="the riverside tennis team holding the state championship trophy at the vhsl championships">
+        <figcaption>2024 state champs!</figcaption>
       </figure>
     </div>
   </div>
@@ -275,12 +301,13 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
       <!-- PICTURES: save photos as images/aos-1.jpg and images/aos-2.jpg.
            Want a third? Copy one <figure> block and change the 2 to a 3. -->
       <figure class="pic" data-label="aos picture: save it as images/aos-1.jpg">
-        <img src="images/aos-1.jpg" alt="academies of science picture 1">
+        <img src="images/aos-1.jpg" alt="selfie with a friend from aos">
       </figure>
       <figure class="pic" data-label="aos picture: save it as images/aos-2.jpg">
-        <img src="images/aos-2.jpg" alt="academies of science picture 2">
+        <img src="images/aos-2.jpg" alt="sticking our tongues out on a chairlift with a friend from aos">
       </figure>
     </div>
+    <p class="caption">the best part of aos was the friends we made along the way! (minus all the manuscript writing)</p>
   </div>
 </section>
 
@@ -301,11 +328,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
       </div>
       <!-- PICTURE: save a photo as images/pf.jpg and it shows up here -->
       <figure class="pic" data-label="pf picture: save it as images/pf.jpg">
-        <img src="images/pf.jpg" alt="me at a public forum tournament">
+        <img src="images/pf.jpg" alt="selfie with friends throwing peace signs on campus at a public forum tournament">
+        <figcaption>prime pf days! (the only photo i took at a pf tourney)</figcaption>
       </figure>
     </div>
 
     <h3 class="sub">results</h3>
+    <div class="split">
+    <div>
     <article class="entry">
       <p class="when">Sep 2025</p>
       <div>
@@ -326,6 +356,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
         </ul>
       </div>
     </article>
+    </div>
+    <!-- PICTURE: the national rankings screenshot, saved as images/pf-rankings.jpg -->
+    <figure class="pic" data-label="rankings picture: save it as images/pf-rankings.jpg">
+      <img src="images/pf-rankings.jpg" alt="national public forum rankings with riverside sl (li and sakamuri) at 13th">
+      <figcaption>13th in the nation for a solid 2 weeks! (larp larp larp)</figcaption>
+    </figure>
+    </div>
+  </div>
 
   <!-- ---------- BOTTOM HALF: APDA ---------- -->
   <div class="half">
@@ -371,7 +409,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
     </ul>
     <!-- PICTURE: save a photo as images/internship.jpg and it shows up here -->
     <figure class="pic" data-label="internship picture: save it as images/internship.jpg">
-      <img src="images/internship.jpg" alt="me on the bert for senate campaign">
+      <img src="images/internship.jpg" alt="me with bert mizusawa and the campaign team at an event">
+      <figcaption>i think it's self-explanatory</figcaption>
     </figure>
   </div>
 </section>
@@ -394,7 +433,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
     </ul>
     <!-- PICTURE: save a photo as images/quiltmagicland.jpg and it shows up here -->
     <figure class="pic" data-label="quiltmagicland picture: save it as images/quiltmagicland.jpg">
-      <img src="images/quiltmagicland.jpg" alt="quiltmagicland">
+      <img src="images/quiltmagicland.jpg" alt="shelves of folded fabric behind a cutting table with a rotary cutter">
+      <figcaption>we all start somewhere</figcaption>
     </figure>
   </div>
 </section>
@@ -409,10 +449,24 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
     <div><b>$100K+</b><span>inventory value after 3 months, up from $8K</span></div>
   </div>
 
-  <ul>
-    <li>buy cards at 50-80% and sell them at 110%.</li>
-    <li>get that bag</li>
-  </ul>
+  <div class="split">
+    <ul>
+      <li>buy cards at 50-80% and sell them at 110%.</li>
+      <li>get that bag</li>
+    </ul>
+    <!-- SLIDESHOW: images/tcg-1.jpg to tcg-5.jpg. To add one, copy an <img> line and change the number. -->
+    <figure class="slides">
+      <div class="frame">
+        <img src="images/tcg-1.jpg" alt="graded pokemon cards in a display case with stacks of hundred dollar bills">
+        <img src="images/tcg-2.jpg" alt="a vendor case of priced pokemon cards with cash on top" loading="lazy">
+        <img src="images/tcg-3.jpg" alt="graded pokemon cards on a table next to piles of twenties, fifties and hundreds" loading="lazy">
+        <img src="images/tcg-4.jpg" alt="a fan of hundred dollar bills beside graded japanese pokemon cards" loading="lazy">
+        <img src="images/tcg-5.jpg" alt="graded pokemon cards spread over hundred dollar bills on a bed" loading="lazy">
+      </div>
+      <div class="controls"><button class="prev" aria-label="previous picture">&larr;</button><span class="count"></span><button class="next" aria-label="next picture">&rarr;</button></div>
+      <figcaption>the biggest moves so far!</figcaption>
+    </figure>
+  </div>
 </section>
 
 
@@ -429,11 +483,32 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
   <h1>Unemployed</h1>
 
   <h2>gaming and valorant</h2>
-  <p class="todo">i bought a radiant account on eldorado because my main got banned in 2024 but i actually peaked immo 1 72rr</p>
+  <div class="split">
+    <p class="todo">i bought a radiant account on eldorado because my main got banned in 2024 but i actually peaked immo 1 72rr</p>
+    <figure class="pic" data-label="valorant picture: save it as images/valorant.jpg">
+      <img src="images/valorant.jpg" alt="five valorant agents posing together in game">
+      <figcaption>the 5 stack right before college</figcaption>
+    </figure>
+  </div>
 
   <h2>poker</h2>
-  <p class="todo">just like every other guy who wants to go into consulting, i gotta larp poker! on a real note though i'm an 
-  online fish that has made like $2k+ in tournament cashes. also to make me seem special im a PLO main.</p>
+  <div class="split">
+    <p class="todo">just like every other guy who wants to go into consulting, i gotta larp poker! on a real note though i'm an 
+    online fish that has made like $2k+ in tournament cashes. also to make me seem special im a PLO main.</p>
+    <!-- SLIDESHOW: images/poker-1.jpg to poker-6.jpg. To add one, copy an <img> line and change the number. -->
+    <figure class="slides">
+      <div class="frame">
+        <img src="images/poker-1.jpg" alt="2nd of 217 in a plo turbo bounty tournament, november 2026">
+        <img src="images/poker-2.jpg" alt="1st in a heads-up plo sit and go, november 2026" loading="lazy">
+        <img src="images/poker-3.jpg" alt="1st in another heads-up plo sit and go, november 2026" loading="lazy">
+        <img src="images/poker-4.jpg" alt="52nd of 1,067 in a plo mystery bounty tournament, september 2026" loading="lazy">
+        <img src="images/poker-5.jpg" alt="19th of 1,049 in a plo mystery bounty tournament, september 2026" loading="lazy">
+        <img src="images/poker-6.jpg" alt="6th of 259 in a plo 6-max turbo tournament, september 2026" loading="lazy">
+      </div>
+      <div class="controls"><button class="prev" aria-label="previous picture">&larr;</button><span class="count"></span><button class="next" aria-label="next picture">&rarr;</button></div>
+      <figcaption>online cashes</figcaption>
+    </figure>
+  </div>
 </section>
 
 
@@ -470,6 +545,30 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;fo
     const missing = () => fig.classList.add('empty');
     if (img.complete && img.naturalWidth === 0) missing();
     else img.addEventListener('error', missing);
+  }
+
+  // Slideshows: arrows flip between pictures, and swiping works on phones.
+  for (const s of document.querySelectorAll('.slides')) {
+    const imgs = [...s.querySelectorAll('.frame img')];
+    const count = s.querySelector('.count');
+    let i = 0;
+    const go = n => {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach((img, k) => img.hidden = k !== i);
+      count.textContent = (i + 1) + ' / ' + imgs.length;
+    };
+    s.querySelector('.prev').addEventListener('click', () => go(i - 1));
+    s.querySelector('.next').addEventListener('click', () => go(i + 1));
+    let startX = null;
+    const frame = s.querySelector('.frame');
+    frame.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive: true});
+    frame.addEventListener('touchend', e => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1);
+      startX = null;
+    });
+    go(0);
   }
 
   for (const d of menus) {
